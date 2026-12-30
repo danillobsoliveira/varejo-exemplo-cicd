@@ -1,0 +1,1 @@
+# varejo-exemplo-cicd
