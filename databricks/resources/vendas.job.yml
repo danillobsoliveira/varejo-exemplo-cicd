@@ -1,0 +1,21 @@
+resources:
+  jobs:
+    vendas:
+      name: varejo-vendas
+      tasks:
+        - task_key: prata
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            parameters:
+              catalogo: ${var.catalogo}
+            file:
+              path: ../src/01_prata.sql
+        - task_key: ouro
+          depends_on:
+            - task_key: prata
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            parameters:
+              catalogo: ${var.catalogo}
+            file:
+              path: ../src/02_ouro.sql

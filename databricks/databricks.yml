@@ -1,0 +1,30 @@
+bundle:
+  name: varejo-vendas
+
+include:
+  - resources/*.yml
+
+variables:
+  catalogo:
+    description: Catalogo do ambiente
+  warehouse_id:
+    description: Warehouse localizado pelo nome
+    lookup:
+      warehouse: Serverless Starter Warehouse
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405618513623595.15.azuredatabricks.net
+    variables:
+      catalogo: dbw_varejo_estudo01
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405618094731039.19.azuredatabricks.net
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalogo: dbw_varejo_prod01
