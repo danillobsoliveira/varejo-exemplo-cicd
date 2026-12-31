@@ -1,0 +1,6 @@
+id_venda,data_venda,loja,produto,quantidade,valor_total
+1,2026-12-01,Centro,Cafe,2,30.00
+2,2026-12-01,Norte,Cha,1,12.50
+3,2026-12-02,Centro,Bolo,3,45.00
+4,2026-12-02,Sul,Cafe,1,15.00
+5,2026-12-03,Norte,Bolo,2,30.00
