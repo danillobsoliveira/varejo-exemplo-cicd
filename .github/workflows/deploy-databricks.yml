@@ -1,0 +1,37 @@
+name: Deploy Databricks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - databricks/**
+      - .github/workflows/deploy-databricks.yml
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: databricks-prod
+
+jobs:
+  deploy-prod:
+    runs-on: ubuntu-latest
+    environment: prod
+    defaults:
+      run:
+        working-directory: databricks
+    steps:
+      - uses: actions/checkout@v7
+      - uses: databricks/setup-cli@v1.34.0
+      - uses: azure/login@v3.1.1
+        with:
+          client-id: ${{ secrets.DATABRICKS_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - run: databricks bundle validate --target prod
+        env:
+          DATABRICKS_AUTH_TYPE: azure-cli
+      - run: databricks bundle deploy --target prod
+        env:
+          DATABRICKS_AUTH_TYPE: azure-cli
