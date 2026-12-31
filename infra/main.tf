@@ -7,8 +7,9 @@ resource "azurerm_resource_group" "dev" {
   location = "eastus2"
 
   tags = {
-    projeto  = "varejo-exemplo"
-    ambiente = "dev"
-    origem   = "terraform"
+    projeto   = "varejo-exemplo"
+    ambiente  = "dev"
+    origem    = "terraform"
+    publicado = "github-actions"
   }
 }
