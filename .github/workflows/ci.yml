@@ -14,6 +14,7 @@ concurrency:
   group: terraform-dev
 
 env:
+  TF_VAR_ambiente: dev
   ARM_USE_OIDC: true
   ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
   ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
